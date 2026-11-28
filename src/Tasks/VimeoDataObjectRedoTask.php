@@ -3,22 +3,32 @@
 namespace Sunnysideup\Vimeoembed\Tasks;
 
 use SilverStripe\Dev\BuildTask;
-use SilverStripe\ORM\DB;
+use SilverStripe\PolyExecution\PolyOutput;
 use Sunnysideup\Vimeoembed\Model\VimeoDataObject;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputInterface;
 
 class VimeoDataObjectRedoTask extends BuildTask
 {
-    protected $title = 'Redo meta-data for Vimeo Objects';
+    protected static string $commandName = 'vimeo-data-object-redo';
 
-    protected $description = 'Removes all the cached meta-data for all vimeo objects and re-applies them. Should end with the word Completed.';
+    protected string $title = 'Redo meta-data for Vimeo Objects';
 
-    public function run($request)
+    protected static string $description = 'Removes all the cached meta-data for all vimeo objects and re-applies them.';
+
+    public function getOptions(): array
+    {
+        return [];
+    }
+
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
         $objects = VimeoDataObject::get();
         foreach ($objects as $obj) {
-            DB::alteration_message('Saving data for object with code ' . $obj->VimeoCode, 'created');
+            $output->writeln('Saving data for object with code ' . $obj->VimeoCode);
             $obj->HTML(true);
         }
-        DB::alteration_message('================ COMPLETED ====================');
+
+        return Command::SUCCESS;
     }
 }
