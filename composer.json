@@ -18,7 +18,10 @@
     }
   ],
   "require": {
-    "silverstripe/recipe-cms": "^4.0 || ^5.0"
+    "php": "^8.3",
+    "silverstripe/framework": "^6",
+    "silverstripe/admin": "^3",
+    "silverstripe/cms": "^6"
   },
   "extra": [],
   "autoload": {
