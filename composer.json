@@ -18,7 +18,9 @@
         }
     ],
     "require": {
-        "silverstripe/recipe-cms": "^6.0"
+      "silverstripe/framework": "^6",
+      "silverstripe/admin": "^3",
+      "silverstripe/cms": "^6"
     },
     "extra": {},
     "autoload": {
@@ -26,4 +28,5 @@
             "Sunnysideup\\Vimeoembed\\": "src/"
         }
     }
+  ]
 }

@@ -2,6 +2,9 @@
 
 namespace Sunnysideup\Vimeoembed\Tasks;
 
+use Symfony\Component\Console\Input\InputInterface;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
 use SilverStripe\Dev\BuildTask;
 use SilverStripe\PolyExecution\PolyOutput;
 use Sunnysideup\Vimeoembed\Model\VimeoDataObject;
@@ -21,6 +24,7 @@ class VimeoDataObjectRedoTask extends BuildTask
         return [];
     }
 
+
     protected function execute(InputInterface $input, PolyOutput $output): int
     {
         $objects = VimeoDataObject::get();
@@ -28,7 +32,6 @@ class VimeoDataObjectRedoTask extends BuildTask
             $output->writeln('Saving data for object with code ' . $obj->VimeoCode);
             $obj->HTML(true);
         }
-
         return Command::SUCCESS;
     }
 }
