@@ -121,26 +121,40 @@ class VimeoDataObject extends DataObject
     ];
 
     private static string $singular_name = 'Vimeo Video';
+
     private static string $plural_name = 'Vimeo Videos';
+
     private static string $default_sort = 'Title ASC';
 
     // ---- Configurable oEmbed options ----
     private static string $vimeo_base_url = 'https://vimeo.com/api/oembed.json';
 
     private static ?int $width = null;
+
     private static ?int $maxwidth = null;
+
     private static ?int $height = null;
+
     private static ?int $maxheight = null;
 
     private static ?bool $byline = null;
+
     private static ?bool $title = null;
+
     private static ?bool $portrait = null;
+
     private static ?string $color = null;
+
     private static ?string $callback = null;
+
     private static ?bool $autoplay = null;
+
     private static ?bool $xhtml = null;
+
     private static ?bool $api = null;
+
     private static ?string $wmode = null;
+
     private static ?bool $iframe = null;
 
     /**
@@ -226,10 +240,10 @@ class VimeoDataObject extends DataObject
         $h = (int) ($this->getDataValue('thumbnail_height') ?? 0);
 
         $html = $thumb
-            ? '<img src=\'' . Convert::raw2att((string) $thumb) . '\' ' .
-            ($w > 0 ? 'width=\'' . $w . '\' ' : '') .
-            ($h > 0 ? 'height=\'' . $h . '\' ' : '') .
-            'alt=\'' . Convert::raw2att($this->Title) . '\'>'
+            ? "<img src='" . Convert::raw2att((string) $thumb) . "' " .
+            ($w > 0 ? "width='" . $w . "' " : '') .
+            ($h > 0 ? "height='" . $h . "' " : '') .
+            "alt='" . Convert::raw2att($this->Title) . "'>"
             : '[' . Convert::raw2att($this->Title) . ']';
 
         return DBHTMLText::create_field('HTMLText', $html);
@@ -247,7 +261,7 @@ class VimeoDataObject extends DataObject
         $full = $thumb !== '' ? str_replace('_295x166', '', $thumb) : '';
 
         $html = $full !== ''
-            ? '<img src=\'' . Convert::raw2att($full) . '\' alt=\'' . Convert::raw2att($this->Title) . '\'>'
+            ? "<img src='" . Convert::raw2att($full) . "' alt='" . Convert::raw2att($this->Title) . "'>"
             : '[' . Convert::raw2att($this->Title) . ']';
 
         return DBHTMLText::create_field('HTMLText', $html);
