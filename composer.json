@@ -1,32 +1,32 @@
 {
-  "name": "sunnysideup/vimeoembed",
-  "type": "silverstripe-vendormodule",
-  "description": "allows you to embed vimeo videos into your silverstripe website",
-  "keywords": [
-    "Silverstripe-CMS",
-    "CMS",
-    "Silverstripe",
-    "vimeoembed",
-    "vimeo"
-  ],
-  "license": "BSD-3-Clause",
-  "authors": [
-    {
-      "name": "Nicolaas Francken",
-      "email": "modules@sunnysideup.co.nz",
-      "role": "lead developer"
+    "name": "sunnysideup/vimeoembed",
+    "type": "silverstripe-vendormodule",
+    "description": "allows you to embed vimeo videos into your silverstripe website",
+    "keywords": [
+        "Silverstripe-CMS",
+        "CMS",
+        "Silverstripe",
+        "vimeoembed",
+        "vimeo"
+    ],
+    "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Nicolaas Francken",
+            "email": "modules@sunnysideup.co.nz",
+            "role": "lead developer"
+        }
+    ],
+    "require": {
+      "silverstripe/framework": "^6",
+      "silverstripe/admin": "^3",
+      "silverstripe/cms": "^6"
+    },
+    "extra": {},
+    "autoload": {
+        "psr-4": {
+            "Sunnysideup\\Vimeoembed\\": "src/"
+        }
     }
-  ],
-  "require": {
-    "php": "^8.3",
-    "silverstripe/framework": "^6",
-    "silverstripe/admin": "^3",
-    "silverstripe/cms": "^6"
-  },
-  "extra": [],
-  "autoload": {
-    "psr-4": {
-      "Sunnysideup\\Vimeoembed\\": "src/"
-    }
-  }
+  ]
 }
