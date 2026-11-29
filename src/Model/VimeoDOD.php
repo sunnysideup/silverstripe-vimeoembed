@@ -8,7 +8,6 @@ use SilverStripe\Core\Extension;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\LiteralField;
-use SilverStripe\ORM\DataExtension;
 use SilverStripe\ORM\DataList;
 
 class VimeoDOD extends Extension
@@ -16,6 +15,7 @@ class VimeoDOD extends Extension
     private static $has_one = [
         'VimeoDataObject' => VimeoDataObject::class,
     ];
+
     private static $field_labels = [
         'VimeoDataObject' => 'Video',
         'VimeoDataObjectID' => 'Video',

@@ -115,30 +115,51 @@ class VimeoDataObject extends DataObject
         'Title' => 'Title',
     ];
 
+    private static array $field_labels = [
+        'UseAdvancedOptions' => 'BYO Embed Code',
+        'Title' => 'Name of the video',
+    ];
+
     private static string $singular_name = 'Vimeo Video';
+
     private static string $plural_name = 'Vimeo Videos';
+
     private static string $default_sort = 'Title ASC';
 
     // ---- Configurable oEmbed options ----
     private static string $vimeo_base_url = 'https://vimeo.com/api/oembed.json';
 
     private static ?int $width = null;
+
     private static ?int $maxwidth = null;
+
     private static ?int $height = null;
+
     private static ?int $maxheight = null;
 
     private static ?bool $byline = null;
+
     private static ?bool $title = null;
+
     private static ?bool $portrait = null;
+
     private static ?string $color = null;
+
     private static ?string $callback = null;
+
     private static ?bool $autoplay = null;
+
     private static ?bool $xhtml = null;
+
     private static ?bool $api = null;
+
     private static ?string $wmode = null;
+
     private static ?bool $iframe = null;
 
-    /** For internal use only: skip remote fetch */
+    /**
+     * For internal use only: skip remote fetch
+     **/
     private bool $doNotRetrieveData = false;
 
     public function getCMSFields(): FieldList
@@ -152,7 +173,7 @@ class VimeoDataObject extends DataObject
         );
         if ($this->UseAdvancedOptions) {
             $fields->addFieldToTab(
-                'Root.AdvancedOptions',
+                'Root.PasteYourOwnCode',
                 TextareaField::create('HTMLSnippet', 'HTML Snippet')->setRows(4)
                     ->setDescription('
                         You can paste your own embed code here if you do not want to use the automatic retrieval from Vimeo.
@@ -160,7 +181,7 @@ class VimeoDataObject extends DataObject
                         This is usually in the format of something like this:
                             <br />
                             <br />
-                            &lt;iframe id=&quot;how-it-works-iframe&quot; width=&quot;439&quot; height=&quot;274&quot; src=&quot;https://player.vimeo.com/video/123456789?h=123&amp;amp;autoplay=1&quot; frameborder=&quot;0&quot; allow=&quot;accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen&quot; webkitallowfullscreen=&quot;&quot; mozallowfullscreen=&quot;&quot; allowfullscreen=&quot;&quot; title=&quot;How It Works Video Player&quot; data-vimeo-tracked=&quot;true&quot; data-ready=&quot;true&quot;&gt;&lt;/iframe&gt;
+                            &lt;iframe width=&quot;439&quot; height=&quot;274&quot; src=&quot;https://player.vimeo.com/video/123456789?h=123&amp;amp;autoplay=1&quot; frameborder=&quot;0&quot; allow=&quot;accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen&quot; webkitallowfullscreen=&quot;&quot; mozallowfullscreen=&quot;&quot; allowfullscreen=&quot;&quot; title=&quot;How It Works Video Player&quot; data-vimeo-tracked=&quot;true&quot; data-ready=&quot;true&quot;&gt;&lt;/iframe&gt;
                     ')
             );
             $fields->removeByName('VimeoCode');
@@ -219,10 +240,10 @@ class VimeoDataObject extends DataObject
         $h = (int) ($this->getDataValue('thumbnail_height') ?? 0);
 
         $html = $thumb
-            ? '<img src=\'' . Convert::raw2att((string) $thumb) . '\' ' .
-            ($w > 0 ? 'width=\'' . $w . '\' ' : '') .
-            ($h > 0 ? 'height=\'' . $h . '\' ' : '') .
-            'alt=\'' . Convert::raw2att($this->Title) . '\'>'
+            ? "<img src='" . Convert::raw2att((string) $thumb) . "' " .
+            ($w > 0 ? "width='" . $w . "' " : '') .
+            ($h > 0 ? "height='" . $h . "' " : '') .
+            "alt='" . Convert::raw2att($this->Title) . "'>"
             : '[' . Convert::raw2att($this->Title) . ']';
 
         return DBHTMLText::create_field('HTMLText', $html);
@@ -240,7 +261,7 @@ class VimeoDataObject extends DataObject
         $full = $thumb !== '' ? str_replace('_295x166', '', $thumb) : '';
 
         $html = $full !== ''
-            ? '<img src=\'' . Convert::raw2att($full) . '\' alt=\'' . Convert::raw2att($this->Title) . '\'>'
+            ? "<img src='" . Convert::raw2att($full) . "' alt='" . Convert::raw2att($this->Title) . "'>"
             : '[' . Convert::raw2att($this->Title) . ']';
 
         return DBHTMLText::create_field('HTMLText', $html);
@@ -328,7 +349,6 @@ class VimeoDataObject extends DataObject
         $url = $this->buildOembedUrl((string) $this->VimeoCode);
         $json = $this->httpGet($url);
         if ($json === null) {
-            $this->UseAdvancedOptions = true;
             $this->VimeoCode = 0; // avoid further attempts
             $this->VimeoCodeOriginal = '';
             if ($writeToDatabase && $this->isInDB()) {
