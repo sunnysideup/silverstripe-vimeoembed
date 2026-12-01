@@ -285,7 +285,7 @@ class VimeoDataObject extends DataObject
         return $this->HTMLSnippet;
     }
 
-    public function onBeforeWrite(): void
+    protected function onBeforeWrite(): void
     {
         parent::onBeforeWrite();
         if ($this->VimeoCodeOriginal && !$this->UseAdvancedOptions) {

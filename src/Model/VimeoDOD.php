@@ -36,8 +36,7 @@ class VimeoDOD extends Extension
                 $list = $listObject->map($index = 'ID', $titleField = 'Title')->toArray();
                 $fields->addFieldToTab(
                     $tab,
-                    new DropdownField('VimeoDataObjectID', _t('VimeoDOD.URLFIELD', 'Video'), $list)
-                        ->setEmptyString(_t('VimeoDOD.EMPTYSTRING', '--- select vimeo video ---'))
+                    DropdownField::create('VimeoDataObjectID', _t('VimeoDOD.URLFIELD', 'Video'), $list)->setEmptyString(_t('VimeoDOD.EMPTYSTRING', '--- select vimeo video ---'))
                         ->setDescription($linkToModelAdmin)
                 );
             } else {
