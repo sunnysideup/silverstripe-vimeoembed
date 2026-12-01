@@ -18,7 +18,7 @@
         }
     ],
     "require": {
-      "silverstripe/framework": "^6"
+      "silverstripe/cms": "^6"
     },
     "extra": {},
     "autoload": {
