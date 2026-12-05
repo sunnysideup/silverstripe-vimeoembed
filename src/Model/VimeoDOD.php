@@ -56,13 +56,13 @@ class VimeoDOD extends Extension
     {
         $owner = $this->getOwner();
         $hasVimeo = true;
-        $includeClasses = $owner->Config()->get('include_vimeo_in_page_classes');
+        $includeClasses = Config::inst()->get(VimeoDOD::class, 'include_vimeo_in_page_classes') ?: [];
         if (count($includeClasses)) {
-            if (! in_array($owner->ClassName, Config::inst()->get(VimeoDOD::class, 'include_vimeo_in_page_classes'), true)) {
+            if (! in_array($owner->ClassName, $includeClasses, true)) {
                 $hasVimeo = false;
             }
         }
-        $excludeClasses = Config::inst()->get(VimeoDOD::class, 'exclude_vimeo_from_page_classes');
+        $excludeClasses = Config::inst()->get(VimeoDOD::class, 'exclude_vimeo_from_page_classes') ?: [];
         if (count($excludeClasses)) {
             if (in_array($owner->ClassName, $excludeClasses, true)) {
                 $hasVimeo = false;

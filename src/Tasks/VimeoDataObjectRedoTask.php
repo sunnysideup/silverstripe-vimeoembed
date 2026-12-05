@@ -2,9 +2,6 @@
 
 namespace Sunnysideup\Vimeoembed\Tasks;
 
-use Symfony\Component\Console\Input\InputInterface;
-use SilverStripe\PolyExecution\PolyOutput;
-use Symfony\Component\Console\Command\Command;
 use SilverStripe\Dev\BuildTask;
 use SilverStripe\PolyExecution\PolyOutput;
 use Sunnysideup\Vimeoembed\Model\VimeoDataObject;

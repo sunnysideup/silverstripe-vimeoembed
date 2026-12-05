@@ -102,6 +102,7 @@ class VimeoDataObject extends DataObject
         'IconLink' => 'Varchar',
         'FullImage' => 'HTMLText',
         'FullImageLink' => 'Varchar',
+        'HTML' => 'HTMLText',
     ];
 
     private static array $searchable_fields = [
@@ -243,8 +244,8 @@ class VimeoDataObject extends DataObject
             ? "<img src='" . Convert::raw2att((string) $thumb) . "' " .
             ($w > 0 ? "width='" . $w . "' " : '') .
             ($h > 0 ? "height='" . $h . "' " : '') .
-            "alt='" . Convert::raw2att($this->Title) . "'>"
-            : '[' . Convert::raw2att($this->Title) . ']';
+            "alt='" . Convert::raw2att((string) $this->Title) . "'>"
+            : '[' . Convert::raw2att((string) $this->Title) . ']';
 
         return DBHTMLText::create_field('HTMLText', $html);
     }
@@ -261,8 +262,8 @@ class VimeoDataObject extends DataObject
         $full = $thumb !== '' ? str_replace('_295x166', '', $thumb) : '';
 
         $html = $full !== ''
-            ? "<img src='" . Convert::raw2att($full) . "' alt='" . Convert::raw2att($this->Title) . "'>"
-            : '[' . Convert::raw2att($this->Title) . ']';
+            ? "<img src='" . Convert::raw2att($full) . "' alt='" . Convert::raw2att((string) $this->Title) . "'>"
+            : '[' . Convert::raw2att((string) $this->Title) . ']';
 
         return DBHTMLText::create_field('HTMLText', $html);
     }
@@ -375,10 +376,13 @@ class VimeoDataObject extends DataObject
             $this->HTMLSnippet = (string) ($this->dataAsArray['html'] ?? '');
         }
 
-        if ($writeToDatabase) {
-            // Avoid infinite loop if triggered in onBeforeWrite
-            if ($this->isInDB()) {
+        if ($writeToDatabase && $this->isInDB()) {
+            // Avoid fetching the data a second time from onBeforeWrite
+            $this->doNotRetrieveData = true;
+            try {
                 $this->write();
+            } finally {
+                $this->doNotRetrieveData = false;
             }
         }
 
@@ -442,9 +446,6 @@ class VimeoDataObject extends DataObject
         if ($code < 200 || $code >= 300) {
             return null;
         }
-
-        // Strip non-ASCII that can break unserialize in legacy storage
-        $data = preg_replace('/[^\x20-\x7E\t\r\n]/', '', $data) ?? $data;
 
         return $data;
     }
