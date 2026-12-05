@@ -8,13 +8,35 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/vimeoembed/d/monthly)](https://packagist.org/packages/sunnysideup/vimeoembed)
 
 
-## Documentation
+## TL;DR
 
+Add the following extension to any dataobject:
 
+```yml
+MyDataObject:
+  extensions:
+    - Sunnysideup\Vimeoembed\Model\VimeoDOD
 
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/vimeoembed/classes.xhtml)
+```
+
+Or, for more control you can add it like this 
+
+```php
+
+namespace myNameSpace;
+
+use Sunnysideup\Vimeoembed\Model\VimeoDataObject;
+use SilverStripe\ORM\DataObject;
+
+class MyDataObject extends DataObject 
+{
+
+    private static $has_one = [ // OR has_many, OR many_many, etc...
+        'VimeoDataObject' => VimeoDataObject::class,
+    ];
+
+}
+```
 
 
 ## Requirements
