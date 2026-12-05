@@ -1,20 +1,30 @@
 # Changelog
 
-## [Unreleased] — from 2ec4863 to ad39bac (2026-11-29)
+## [Unreleased] — from 2ec4863 to 8faed81 (2026-12-05)
+
+### Added
+- Videos now expose an `HTML` field for use in templates.
+- Friendlier CMS labels: "UseAdvancedOptions" shows as "BYO Embed Code" and "Title" as "Name of the video".
 
 ### Changed
-- The Vimeo video editing screen now uses friendlier labels: "UseAdvancedOptions" is shown as "BYO Embed Code" and "Title" as "Name of the video".
-- The tab that holds the paste-your-own-embed-code field is now called "Paste Your Own Code" instead of "Advanced Options".
-- The example embed code in the help text was simplified (the sample `id` attribute was removed).
-- Composer metadata file reformatted (no functional change). A commit about aligning sunnysideup dependencies with SS5 is in the range but made no visible change to requirements.
+- The tab for pasting your own embed code in the CMS is now called "PasteYourOwnCode" instead of "AdvancedOptions".
+- The example embed code in the help text is simpler (no longer includes an `id` attribute).
+- The page-class include/exclude settings are now read consistently through the config system, and missing settings are treated as empty lists.
+- `composer.json` was reformatted (indentation only, no functional change).
 
 ### Fixed
-- When fetching video data from Vimeo fails, the record is no longer automatically switched to "advanced options" (BYO embed code) mode. Previously a temporary failure could silently flip this setting.
+- A failed Vimeo lookup no longer silently switches the video to "advanced options" (BYO embed) mode.
+- Saving after a remote fetch no longer triggers a second fetch from Vimeo.
+- Thumbnail/image output no longer errors or misbehaves when a video has no title.
+- Fetched Vimeo data is no longer stripped of non-ASCII characters, so accented and non-Latin text in titles and descriptions is preserved.
+- Removed an unused import.
 
 ### ⚠️ Review carefully
-- The CMS tab was renamed (`AdvancedOptions` -> `PasteYourOwnCode`). Any custom code or extensions that reference the old tab name will stop finding it.
-- Behaviour change: failed Vimeo lookups no longer set `UseAdvancedOptions`, so such records stay in automatic mode with a video code of 0 and may render no video until edited.
+- Anything referencing the old `Root.AdvancedOptions` CMS tab name (e.g. custom CMS code) will need updating.
+- Videos whose lookup previously failed were flagged as advanced/BYO; that no longer happens, so behaviour for those records may differ.
+- Existing stored data that previously had non-ASCII stripped is not changed, but newly fetched data will keep those characters.
 
+---
 
 To save time and speed up development, we do not maintain a change log.
 
