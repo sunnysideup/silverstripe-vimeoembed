@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\Vimeoembed\Tasks;
 
 use SilverStripe\Dev\BuildTask;
@@ -21,7 +23,6 @@ class VimeoDataObjectRedoTask extends BuildTask
         return [];
     }
 
-
     protected function execute(InputInterface $input, PolyOutput $output): int
     {
         $objects = VimeoDataObject::get();
@@ -29,6 +30,9 @@ class VimeoDataObjectRedoTask extends BuildTask
             $output->writeln('Saving data for object with code ' . $obj->VimeoCode);
             $obj->HTML(true);
         }
+
+        $output->writeln('================ COMPLETED ====================');
+
         return Command::SUCCESS;
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Sunnysideup\Vimeoembed\Model;
 
+use Override;
 use RuntimeException;
 use SilverStripe\Control\Director;
 use SilverStripe\Core\Convert;
@@ -163,6 +164,7 @@ class VimeoDataObject extends DataObject
      **/
     private bool $doNotRetrieveData = false;
 
+    #[Override]
     public function getCMSFields(): FieldList
     {
         $fields = parent::getCMSFields();
@@ -231,6 +233,7 @@ class VimeoDataObject extends DataObject
         if ($data !== [] && array_key_exists($name, $data) && $data[$name] !== null) {
             return DBVarchar::create_field('Varchar', (string) $data[$name]);
         }
+
         return null;
     }
 
@@ -274,6 +277,7 @@ class VimeoDataObject extends DataObject
         if ($thumb === '') {
             return null;
         }
+
         $full = str_replace('_295x166', '', $thumb);
         return DBVarchar::create_field('Varchar', $full);
     }
@@ -283,31 +287,32 @@ class VimeoDataObject extends DataObject
         if ($noCaching || strlen((string) $this->HTMLSnippet) < 17 || $this->Data === null) {
             $this->updateData(true);
         }
+
         return $this->HTMLSnippet;
     }
 
+    #[Override]
     protected function onBeforeWrite(): void
     {
         parent::onBeforeWrite();
         if ($this->VimeoCodeOriginal && !$this->UseAdvancedOptions) {
             $extracted = null;
-            if (preg_match('/^[0-9]+$/', $this->VimeoCodeOriginal)) {
+            if (preg_match('/^\d+$/', $this->VimeoCodeOriginal)) {
                 $extracted = $this->VimeoCodeOriginal;
                 // do nothing
             } else {
                 // try to extract code from URL
                 $extracted = $this->extractVimeoCode($this->VimeoCodeOriginal);
             }
-            if ($extracted !== null) {
-                $this->VimeoCode = (int) $extracted;
-            } else {
-                $this->VimeoCode = 0;
-            }
+
+            $this->VimeoCode = $extracted !== null ? (int) $extracted : 0;
         }
+
         if ($this->UseAdvancedOptions) {
             $this->VimeoCode = 0;
             $this->VimeoCodeOriginal = '';
         }
+
         $this->VimeoCode = (int) $this->VimeoCode;
         $this->updateData(false);
     }
@@ -319,6 +324,7 @@ class VimeoDataObject extends DataObject
         if ($decoded === false) {
             return [];
         }
+
         $value = @unserialize($decoded, ['allowed_classes' => false]);
         return is_array($value) ? $value : [];
     }
@@ -334,9 +340,11 @@ class VimeoDataObject extends DataObject
         if ($this->dataAsArray !== []) {
             return $this->dataAsArray;
         }
+
         if (!$this->Data) {
             $this->updateData(true);
         }
+
         $this->dataAsArray = $this->safelyUnserialize((string) $this->Data);
         return $this->dataAsArray;
     }
@@ -355,8 +363,10 @@ class VimeoDataObject extends DataObject
             if ($writeToDatabase && $this->isInDB()) {
                 $this->write();
             }
+
             return (string) $this->Data;
         }
+
         $decoded = json_decode($json, true);
 
         if (!is_array($decoded)) {
@@ -463,15 +473,17 @@ class VimeoDataObject extends DataObject
         if ($v === null) {
             return null;
         }
+
         return $v ? '1' : '0';
     }
 
     public function extractVimeoCode(string $url): ?string
     {
-        $pattern = '/(?:vimeo\.com\/(?:.*\/)?|player\.vimeo\.com\/video\/)([0-9]+)/';
+        $pattern = '/(?:vimeo\.com\/(?:.*\/)?|player\.vimeo\.com\/video\/)(\d+)/';
         if (preg_match($pattern, $url, $matches)) {
             return $matches[1];
         }
+
         return null;
     }
 }
