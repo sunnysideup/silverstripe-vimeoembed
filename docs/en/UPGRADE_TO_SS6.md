@@ -30,8 +30,4 @@ What to change in your project:
 
 `VimeoDOD` extends `SilverStripe\Core\Extension`. The unused `DataExtension` import was removed. No action is needed unless you reference that import yourself.
 
-**🚨 CRITICAL REVIEW REQUIRED: `VimeoDOD` is not applied by any active YAML config. Only `.example` and legacy config files exist. Apply the extension to your own classes in your project config, otherwise it has no effect.**
-
-## Templates and casting
-
-**🚨 CRITICAL REVIEW REQUIRED: `VimeoDataObject::HTML()` returns a plain string and has no `$casting` entry. `$VimeoDataObject.HTML` in `templates/Includes/VimeoObject.ss` may now be escaped as text, so the video embed would show as raw markup. Check the rendered output on a page with a Vimeo video. If it is escaped, add `'HTML' => 'HTMLText'` to `VimeoDataObject::$casting`. This was not changed in the upgrade because it could alter behaviour.**
+`VimeoDOD` is not applied by any active YAML config, so it has no effect until you apply it to your own classes in your project config. See `_config/vimeoembed.yml.example` (it uses the fully qualified class name `Sunnysideup\Vimeoembed\Model\VimeoDOD`).

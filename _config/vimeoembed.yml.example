@@ -6,7 +6,7 @@
 # or some page types ...
 Page:
   extensions:
-    - VimeoDOD
+    - Sunnysideup\Vimeoembed\Model\VimeoDOD
 
 Sunnysideup\Vimeoembed\Model\VimeoDOD:
   exclude_vimeo_from_page_classes: []
